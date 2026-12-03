@@ -9,15 +9,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('students', function (Blueprint $table) {
-            $table->string('course')->nullable();
-        });
+        if (!Schema::hasColumn('students', 'course')) {
+            Schema::table('students', function (Blueprint $table) {
+                $table->string('course')->nullable();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('students', function (Blueprint $table) {
-            $table->dropColumn('course');
-        });
+        // Preserve the course column from the original migration.
     }
 };
