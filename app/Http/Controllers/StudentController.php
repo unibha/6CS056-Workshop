@@ -1,27 +1,54 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    // Display all students
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $search = $request->query('search', '');
+        $page = max(1, (int) $request->query('page', 1));
+        $pageSize = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $pageSize));
+
+        $page = min($page, $lastPage);
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * $pageSize)
+            ->take($pageSize)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 
-    // Show create student form
     public function create()
     {
         return view('student.create');
     }
 
-    // Save new student
     public function store(Request $request)
     {
         $student = Student::create(
@@ -33,7 +60,6 @@ class StudentController extends Controller
             ->with('success', "Student {$student->name} created successfully!");
     }
 
-    // Show student details
     public function show(Student $student)
     {
         return view('student.detail', [
@@ -41,7 +67,6 @@ class StudentController extends Controller
         ]);
     }
 
-    // Show edit student form
     public function edit(Student $student)
     {
         return view('student.edit', [
@@ -49,7 +74,6 @@ class StudentController extends Controller
         ]);
     }
 
-    // Update student
     public function update(Request $request, Student $student)
     {
         $student->update(
@@ -61,7 +85,6 @@ class StudentController extends Controller
             ->with('success', 'Student updated successfully!');
     }
 
-    // Delete student
     public function destroy(Student $student)
     {
         $student->delete();
@@ -71,7 +94,6 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 
-    // Shared validation rules
     private function rules(?Student $student = null): array
     {
         return [
