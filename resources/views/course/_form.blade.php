@@ -31,10 +31,21 @@
     :value="$course->fee"
 />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
+<div class="mb-5">
 
-    <select id="difficulty" name="difficulty">
+    <label for="difficulty"
+           class="block mb-2 text-sm font-semibold text-stone-700">
+        Difficulty
+    </label>
+
+    <select id="difficulty"
+            name="difficulty"
+            class="block w-full px-4 py-2.5 bg-white
+                   border border-stone-300 rounded-md
+                   text-sm text-stone-800
+                   focus:outline-none focus:border-teal-600
+                   focus:ring-2 focus:ring-teal-100">
+
         @foreach(['Easy', 'Medium', 'Hard'] as $level)
             <option
                 value="{{ $level }}"
@@ -43,14 +54,19 @@
                 {{ $level }}
             </option>
         @endforeach
+
     </select>
 
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-2 text-xs font-medium text-red-600">
+            {{ $message }}
+        </p>
     @enderror
+
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-5 flex items-center gap-3">
+
     <input type="hidden" name="is_active" value="0">
 
     <input
@@ -58,8 +74,14 @@
         id="is_active"
         name="is_active"
         value="1"
+        class="w-4 h-4 accent-teal-700 rounded
+               border-stone-300 cursor-pointer"
         @checked(old('is_active', $course->is_active))
     >
 
-    <label for="is_active">Active</label>
+    <label for="is_active"
+           class="text-sm font-medium text-stone-700">
+        Active
+    </label>
+
 </div>

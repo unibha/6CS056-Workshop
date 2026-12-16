@@ -1,37 +1,75 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">
-        Training Institute
-    </a>
+<nav class="bg-teal-900 text-white border-b-4 border-teal-700">
 
-    <div>
-        @guest
-            <a href="{{ route('register') }}"
-               class="{{ request()->routeIs('register') ? 'active' : '' }}">
-                Register
-            </a>
+    <div class="w-full px-4 py-5 sm:px-6 lg:px-8
+                flex flex-col items-center gap-4
+                md:grid md:grid-cols-3">
 
-            <a href="{{ route('login') }}"
-               class="{{ request()->routeIs('login') ? 'active' : '' }}">
-                Login
-            </a>
-        @endguest
+        <div class="hidden md:block"></div>
 
-        @auth
-            <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-                Students
-            </a>
+        <a href="{{ url('/') }}" class="block text-center">
 
-            <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-                Courses
-            </a>
+            <span class="block text-2xl lg:text-3xl font-bold">
+                Training Institute
+            </span>
 
-            <form method="POST" action="{{ route('logout') }}"
-                  style="display: inline;">
-                @csrf
-                <button type="submit">Log Out</button>
-            </form>
-        @endauth
+            <span class="block text-sm text-teal-200 mt-1">
+                Student & Course Management
+            </span>
+
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center
+                    md:justify-end gap-2 text-sm">
+
+            @guest
+
+                <a href="{{ route('register') }}"
+                   class="px-4 py-2 rounded-md transition
+                   {{ request()->routeIs('register') ? 'bg-teal-700 font-semibold' : 'hover:bg-teal-800' }}">
+                    Register
+                </a>
+
+                <a href="{{ route('login') }}"
+                   class="px-4 py-2 rounded-md transition
+                   {{ request()->routeIs('login') ? 'bg-teal-700 font-semibold' : 'hover:bg-teal-800' }}">
+                    Login
+                </a>
+
+            @endguest
+
+            @auth
+
+                <a href="{{ route('students.index') }}"
+                   class="px-4 py-2 rounded-md transition
+                   {{ request()->routeIs('students.*') ? 'bg-teal-700 font-semibold' : 'hover:bg-teal-800' }}">
+                    Students
+                </a>
+
+                <a href="{{ route('courses.index') }}"
+                   class="px-4 py-2 rounded-md transition
+                   {{ request()->routeIs('courses.*') ? 'bg-teal-700 font-semibold' : 'hover:bg-teal-800' }}">
+                    Courses
+                </a>
+
+                <form method="POST"
+                      action="{{ route('logout') }}"
+                      class="inline">
+
+                    @csrf
+
+                    <button type="submit"
+                            class="px-4 py-2 rounded-md border
+                                   border-teal-600 cursor-pointer
+                                   hover:bg-teal-800 transition">
+                        Log Out
+                    </button>
+
+                </form>
+
+            @endauth
+
+        </div>
+
     </div>
+
 </nav>
